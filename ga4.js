@@ -152,16 +152,14 @@
 
       :host {
         all: initial;
-        --cookie-surface: #93c1c5;
+        --cookie-surface: #fff;
         --cookie-text: #043245;
-        --cookie-heading-bg: #214f5f;
-        --cookie-heading-text: #ffffff;
         --cookie-link: #a61117;
         --cookie-border: #214f5f;
-        --cookie-accept-bg: #d1e5e6;
-        --cookie-accept-text: #043245;
-        --cookie-reject-bg: #658d91;
-        --cookie-reject-text: #043245;
+        --cookie-accept-bg: #000;
+        --cookie-accept-text: #fff;
+        --cookie-reject-bg: #ddd;
+        --cookie-reject-text: #555;
         display: block;
         position: relative;
         z-index: 2147483000;
@@ -174,7 +172,7 @@
         max-height: calc(100dvh - 32px);
         padding: 0;
         border: 2px solid var(--cookie-border);
-        border-radius: 0;
+        border-radius: 16px;
         overflow: auto;
         color: var(--cookie-text);
         background: var(--cookie-surface);
@@ -185,8 +183,6 @@
       h2 {
         margin: 0;
         padding: 24px clamp(28px, 5vw, 48px);
-        color: var(--cookie-heading-text);
-        background: var(--cookie-heading-bg);
         font-size: clamp(30px, 5vw, 42px);
         line-height: 1.1;
       }
@@ -199,6 +195,7 @@
         gap: 14px;
         padding: 24px clamp(28px, 5vw, 48px);
         border-top: 1px solid var(--cookie-border);
+        background: #f2f2f2;
       }
       button { font: inherit; cursor: pointer; }
       .actions button {
@@ -218,7 +215,19 @@
         .actions { flex-direction: column; gap: 10px; padding-top: 18px; }
         .actions button { width: 100%; }
       }
-      .settings { display: block; margin: 0 16px 0 auto; padding: 8px 0; min-height: 44px; border: 0; color: #333; background: #fff; font-size: 14px; text-decoration: underline; }
+      .settings {
+        position: fixed;
+        inset: auto calc(16px + env(safe-area-inset-right)) env(safe-area-inset-bottom) auto;
+        padding: 8px 4px;
+        min-height: 44px;
+        border: 0;
+        color: #fff;
+        background: transparent;
+        font-size: 14px;
+        text-decoration: underline;
+        text-shadow: 0 1px 3px #000, 0 0 4px #000;
+      }
+      .settings:focus-visible { outline: 3px solid #fff; }
     </style><dialog aria-modal="true" aria-labelledby="cookie-title" aria-describedby="cookie-copy">
       <div class="content">
         <h2 id="cookie-title" tabindex="-1">Cookies</h2>
@@ -231,7 +240,7 @@
         <button type="button" data-choice="denied">Afvis Cookies</button>
         <button type="button" data-choice="granted">Accepter Cookies</button>
       </div>
-    </dialog><button type="button" class="settings" hidden>Statistikvalg</button>`;
+    </dialog><button type="button" class="settings" hidden>Cookiesinstillinger</button>`;
     banner=root.querySelector('dialog');preferenceButton=root.querySelector('.settings');
     root.querySelectorAll('[data-choice]').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.choice)));
     preferenceButton.addEventListener('click',show);
